@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F7F8F3" />
+    <title>Labeling-Eingang · BeST-A</title>
+    <script type="module" crossorigin src="./assets/index-BlSrYb0_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CAk9Ceac.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#sessions-heading">Zur Sitzungsliste</a>
+    <main class="dashboard">
+      <header class="page-header">
+        <div class="brand" aria-label="BeST-A">BeST<span>-A</span></div>
+        <div>
+          <h1>Labeling-Eingang</h1>
+          <p>Hochgeladene Sitzungen prüfen und als JSONL herunterladen.</p>
+        </div>
+      </header>
+
+      <section class="connection" aria-labelledby="connection-heading">
+        <div class="section-heading">
+          <h2 id="connection-heading">Verbindung</h2>
+          <span id="connection-state" class="connection-state">Nicht verbunden</span>
+        </div>
+        <form id="connection-form" autocomplete="off">
+          <div class="fields">
+            <div class="field">
+              <label for="worker-url">Worker-Basis-URL</label>
+              <input id="worker-url" name="worker-url" type="url" inputmode="url" required
+                placeholder="https://worker.example.org" autocomplete="off" spellcheck="false"
+                autocapitalize="none" aria-describedby="url-help" />
+              <p class="field-help" id="url-help">HTTPS-Adresse des Labeling-Workers.</p>
+            </div>
+            <div class="field">
+              <label for="admin-token">Admin-Token</label>
+              <input id="admin-token" type="password" required autocomplete="off"
+                spellcheck="false" autocapitalize="none" aria-describedby="token-help" />
+              <p class="field-help" id="token-help">Bleibt nur im Arbeitsspeicher. Abmelden oder Neuladen entfernt ihn.</p>
+            </div>
+          </div>
+          <div class="connection-actions">
+            <button type="submit" id="connect-button" class="button primary">Verbinden</button>
+            <button type="button" id="logout-button" class="button secondary" hidden>Abmelden</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="sessions" aria-labelledby="sessions-heading">
+        <div class="section-heading sessions-heading">
+          <div>
+            <h2 id="sessions-heading" tabindex="-1">Sitzungen</h2>
+            <p id="session-count" class="field-help">Noch keine Daten geladen</p>
+          </div>
+          <button type="button" id="refresh-button" class="button secondary" disabled>Aktualisieren</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">Nicht verbunden. Worker-URL und Admin-Token eingeben, um Sitzungen zu laden.</p>
+        <p id="error" class="error" role="alert" aria-atomic="true" hidden></p>
+        <div id="results" aria-busy="false">
+          <div class="table-scroll" role="region" aria-label="Hochgeladene Sitzungen, horizontal scrollbar" tabindex="0" hidden>
+            <table>
+              <caption class="sr-only">Hochgeladene Labeling-Sitzungen. Zeitangaben in der lokalen Zeitzone.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Gerät <span>deviceId</span></th>
+                  <th scope="col">Sitzung <span>sessionId</span></th>
+                  <th scope="col">Upload <span>uploadedAt · Ortszeit</span></th>
+                  <th scope="col">Prüfsumme <span>sha256</span></th>
+                  <th scope="col" class="number">Größe <span>size</span></th>
+                  <th scope="col">Datei</th>
+                </tr>
+              </thead>
+              <tbody id="session-rows"></tbody>
+            </table>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <span class="inbox-mark" aria-hidden="true">↓</span>
+            <h3 id="empty-heading">Bereit für den Dateneingang</h3>
+            <p id="empty-description">Nach dem Verbinden erscheinen hier die hochgeladenen Sitzungen.</p>
+          </div>
+        </div>
+        <div class="pagination">
+          <button type="button" id="load-more-button" class="button secondary" hidden>Mehr laden</button>
+        </div>
+      </section>
+      <footer>BeST-A · Labeling-Verwaltung <span>JSONL-Downloads über den geschützten Worker</span></footer>
+    </main>
+    <noscript>Bitte JavaScript aktivieren, um das Labeling-Dashboard zu verwenden.</noscript>
+  </body>
+</html>
